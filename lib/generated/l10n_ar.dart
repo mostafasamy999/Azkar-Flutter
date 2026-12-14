@@ -416,7 +416,4 @@ class SAr extends S {
 
   @override
   String get quranIndexTooltip => 'فهرس السور والأجزاء';
-
-  @override
-  String get quranToggleModeTooltip => 'تبديل بين المصحف المصور والنصي';
 }

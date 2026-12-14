@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:sahih_azkar/core/theme/context_ext.dart';
-
-import 'mushaf_text_page_view.dart';
+import 'package:sahih_azkar/core/ui/error_view.dart';
+import 'package:sahih_azkar/generated/l10n.dart';
 
 class MushafPageView extends StatelessWidget {
   const MushafPageView({
     super.key,
     required this.pageNumber,
-    this.useTextMode = false,
     this.onTapPage,
   });
 
   final int pageNumber;
-  final bool useTextMode;
   final VoidCallback? onTapPage;
 
   /// Warm classic Mushaf paper (#FBF5E4) matching physical Madani Mushaf pages.
@@ -37,13 +35,6 @@ class MushafPageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (useTextMode) {
-      return MushafTextPageView(
-        pageNumber: pageNumber,
-        onTapPage: onTapPage,
-      );
-    }
-
     final colors = context.colors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final spineOnLeft = pageNumber.isOdd;
@@ -57,9 +48,8 @@ class MushafPageView extends StatelessWidget {
       gaplessPlayback: true,
       color: isDark ? null : _lightPaperColor,
       colorBlendMode: isDark ? null : BlendMode.multiply,
-      errorBuilder: (context, _, _) => MushafTextPageView(
-        pageNumber: pageNumber,
-        onTapPage: onTapPage,
+      errorBuilder: (context, _, _) => ErrorView(
+        message: S.of(context).errorGeneric,
       ),
     );
 

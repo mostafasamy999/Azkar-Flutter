@@ -153,14 +153,4 @@ void main() {
       expect(find.byType(Image), findsOneWidget);
     }
   });
-
-  testWidgets('MushafPageView text mode renders Uthmanic Hafs with red Allah highlight', (tester) async {
-    await tester.pumpWidget(
-      buildAppSimple(
-        child: const MushafPageView(pageNumber: 542, useTextMode: true),
-      ),
-    );
-    expect(find.textContaining('المجادلة'), findsOneWidget);
-    expect(find.byType(Text), findsWidgets);
-  });
 }

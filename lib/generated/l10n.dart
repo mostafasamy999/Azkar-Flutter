@@ -848,12 +848,6 @@ abstract class S {
   /// In ar, this message translates to:
   /// **'فهرس السور والأجزاء'**
   String get quranIndexTooltip;
-
-  /// No description provided for @quranToggleModeTooltip.
-  ///
-  /// In ar, this message translates to:
-  /// **'تبديل بين المصحف المصور والنصي'**
-  String get quranToggleModeTooltip;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

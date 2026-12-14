@@ -5,7 +5,6 @@ import 'package:sahih_azkar/core/routes/app_routes.dart';
 import 'package:sahih_azkar/core/theme/context_ext.dart';
 import 'package:sahih_azkar/features/quran/presentation/bloc/quran_progress_cubit.dart';
 import 'package:sahih_azkar/features/quran/presentation/bloc/quran_progress_state.dart';
-import 'package:sahih_azkar/features/ziker/presentation/bloc/azkar/setting/SettingBloc.dart';
 
 import 'quran_reader_content_widget.dart';
 import 'widgets/mushaf_page_view.dart';
@@ -26,7 +25,6 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   late final PageController _pageController;
   late int _currentPage;
   bool _showChrome = false;
-  bool _useTextMode = false;
 
   @override
   void initState() {
@@ -64,34 +62,26 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       backgroundColor: context.colors.bg,
       body: SafeArea(
         bottom: false,
-        child: BlocBuilder<SettingBloc, SettingState>(
-          builder: (context, _) {
-            return BlocBuilder<QuranProgressCubit, QuranProgressState>(
-              builder: (context, progressState) {
-                return QuranReaderContentWidget(
-                  pageController: _pageController,
-                  currentPage: _currentPage,
-                  isBookmarked: progressState.bookmarkedPage == _currentPage,
-                  showChrome: _showChrome,
-                  useTextMode: _useTextMode,
-                  onToggleChrome: () =>
-                      setState(() => _showChrome = !_showChrome),
-                  onToggleMode: () =>
-                      setState(() => _useTextMode = !_useTextMode),
-                  onPageChanged: (page) {
-                    setState(() => _currentPage = page);
-                    context.read<QuranProgressCubit>().recordPage(page);
-                    _precacheAdjacent(page);
-                  },
-                  onToggleBookmark: () => context
-                      .read<QuranProgressCubit>()
-                      .toggleBookmark(_currentPage),
-                  onOpenIndex: () => Navigator.pushReplacementNamed(
-                    context,
-                    AppRoutes.quranIndex,
-                  ),
-                );
+        child: BlocBuilder<QuranProgressCubit, QuranProgressState>(
+          builder: (context, progressState) {
+            return QuranReaderContentWidget(
+              pageController: _pageController,
+              currentPage: _currentPage,
+              isBookmarked: progressState.bookmarkedPage == _currentPage,
+              showChrome: _showChrome,
+              onToggleChrome: () => setState(() => _showChrome = !_showChrome),
+              onPageChanged: (page) {
+                setState(() => _currentPage = page);
+                context.read<QuranProgressCubit>().recordPage(page);
+                _precacheAdjacent(page);
               },
+              onToggleBookmark: () => context
+                  .read<QuranProgressCubit>()
+                  .toggleBookmark(_currentPage),
+              onOpenIndex: () => Navigator.pushReplacementNamed(
+                context,
+                AppRoutes.quranIndex,
+              ),
             );
           },
         ),

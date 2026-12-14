@@ -17,9 +17,7 @@ class QuranReaderContentWidget extends StatelessWidget {
     required this.currentPage,
     required this.isBookmarked,
     required this.showChrome,
-    required this.useTextMode,
     required this.onToggleChrome,
-    required this.onToggleMode,
     required this.onPageChanged,
     required this.onToggleBookmark,
     required this.onOpenIndex,
@@ -29,9 +27,7 @@ class QuranReaderContentWidget extends StatelessWidget {
   final int currentPage;
   final bool isBookmarked;
   final bool showChrome;
-  final bool useTextMode;
   final VoidCallback onToggleChrome;
-  final VoidCallback onToggleMode;
   final ValueChanged<int> onPageChanged;
   final VoidCallback onToggleBookmark;
   final VoidCallback onOpenIndex;
@@ -51,7 +47,6 @@ class QuranReaderContentWidget extends StatelessWidget {
             onPageChanged: (index) => onPageChanged(index + 1),
             itemBuilder: (_, index) => MushafPageView(
               pageNumber: index + 1,
-              useTextMode: useTextMode,
               onTapPage: onToggleChrome,
             ),
           ),
@@ -81,17 +76,6 @@ class QuranReaderContentWidget extends StatelessWidget {
                           '${s.quranJuzLabel(headerInfo.juz.toString().replaceArabicNumbers())} • ${currentPage.toString().replaceArabicNumbers()} / ${quran.totalPagesCount.toString().replaceArabicNumbers()}',
                       showBack: true,
                       actions: [
-                        AppIconButton(
-                          icon: useTextMode
-                              ? Icons.image_outlined
-                              : Icons.text_fields_rounded,
-                          iconColor: useTextMode ? colors.accent : colors.text,
-                          backgroundColor:
-                              useTextMode ? colors.accentSoft : colors.surface,
-                          semanticsLabel: s.quranToggleModeTooltip,
-                          onPressed: onToggleMode,
-                        ),
-                        const SizedBox(width: AppSpacing.xs),
                         AppIconButton(
                           icon: isBookmarked
                               ? Icons.bookmark_rounded
