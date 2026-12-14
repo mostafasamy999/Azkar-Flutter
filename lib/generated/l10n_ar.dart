@@ -359,4 +359,64 @@ class SAr extends S {
 
   @override
   String get updateLater => 'لاحقاً';
+
+  @override
+  String get quranTitle => 'القرآن الكريم';
+
+  @override
+  String get quranSubtitle => 'المصحف الشريف — ٦٠٤ صفحة';
+
+  @override
+  String get quranResumeTag => 'آخر موضع قراءة';
+
+  @override
+  String get quranResumeTitle => 'متابعة القراءة';
+
+  @override
+  String get quranStartTitle => 'ابدأ قراءة القرآن الكريم';
+
+  @override
+  String get quranStartSubtitle => 'افتح الفهرس أو ابدأ من الصفحة ١';
+
+  @override
+  String quranPageLabel(Object page) {
+    return 'صفحة $page';
+  }
+
+  @override
+  String quranJuzLabel(Object juz) {
+    return 'الجزء $juz';
+  }
+
+  @override
+  String get quranSurahsTab => 'السور';
+
+  @override
+  String get quranJuzTab => 'الأجزاء';
+
+  @override
+  String get quranSearchSurahHint => 'ابحث باسم السورة...';
+
+  @override
+  String quranAyahsCount(Object count) {
+    return '$count آية';
+  }
+
+  @override
+  String get quranMakkah => 'مكية';
+
+  @override
+  String get quranMadinah => 'مدنية';
+
+  @override
+  String get quranBookmarkTooltip => 'حفظ علامة الصفحة';
+
+  @override
+  String get quranBookmarkedBadge => 'علامة محفوظة';
+
+  @override
+  String get quranIndexTooltip => 'فهرس السور والأجزاء';
+
+  @override
+  String get quranToggleModeTooltip => 'تبديل بين المصحف المصور والنصي';
 }

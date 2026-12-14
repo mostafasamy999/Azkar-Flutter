@@ -5,6 +5,7 @@ import 'core/routes/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/notification_helper.dart';
 import 'features/prayer_times/presentation/bloc/PrayerTimesScreenCubit.dart';
+import 'features/quran/presentation/bloc/quran_progress_cubit.dart';
 import 'features/tasbeeh/presentation/bloc/tasbeeh_cubit.dart';
 import 'features/ziker/presentation/bloc/azkar/azkar/AzkarBloc.dart';
 import 'features/ziker/presentation/bloc/azkar/setting/SettingBloc.dart';
@@ -37,6 +38,9 @@ class SahihAzkarApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (_) => di.sl<TasbeehCubit>()..load(),
+        ),
+        BlocProvider(
+          create: (_) => di.sl<QuranProgressCubit>()..load(),
         ),
         BlocProvider(
           create: (_) => di.sl<PrayerTimesScreenCubit>()..load(),

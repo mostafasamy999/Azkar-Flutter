@@ -18,3 +18,9 @@ class SearchArgs {
   /// 0 = all, 1 = daily azkar, 2 = salawat, 3 = hajj, 4 = omra
   final int initialScope;
 }
+
+class QuranReaderArgs {
+  const QuranReaderArgs({required this.initialPage});
+
+  final int initialPage;
+}

@@ -9,7 +9,9 @@ class AppTypography {
 
   static const String uiFont = 'Cairo';
   static const String readingFont = 'amiri';
+  static const String quranFont = 'UthmanicHafs';
   static const List<String> readingFallback = ['scheherazade'];
+  static const List<String> quranFallback = ['amiri', 'scheherazade'];
 
   static TextTheme buildUiTextTheme(Color textColor, Color mutedColor) {
     return TextTheme(
@@ -107,8 +109,8 @@ class AppTypography {
       ReadingScale.lg => 26.0,
     };
     return TextStyle(
-      fontFamily: readingFont,
-      fontFamilyFallback: readingFallback,
+      fontFamily: quranFont,
+      fontFamilyFallback: quranFallback,
       fontSize: size,
       height: 2.35,
       color: color,

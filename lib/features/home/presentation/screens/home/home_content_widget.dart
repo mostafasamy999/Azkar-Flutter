@@ -8,6 +8,7 @@ import 'package:sahih_azkar/core/ui/section_header.dart';
 import 'package:sahih_azkar/core/utils/Utils.dart';
 import 'package:sahih_azkar/generated/l10n.dart';
 import 'package:sahih_azkar/features/prayer_times/presentation/bloc/PrayerTimesScreenCubit.dart';
+import 'package:sahih_azkar/features/quran/presentation/bloc/quran_progress_state.dart';
 import 'package:sahih_azkar/features/ziker/domain/entities/Ziker.dart';
 import 'package:sahih_azkar/features/ziker/presentation/bloc/azkar/azkar/AzkarBloc.dart';
 import 'package:sahih_azkar/features/ziker/presentation/bloc/progress/ziker_progress_cubit.dart';
@@ -16,6 +17,7 @@ import 'package:sahih_azkar/features/home/domain/services/due_wird_resolver.dart
 import 'widgets/due_wird_card.dart';
 import 'widgets/home_quick_access_grid.dart';
 import 'widgets/next_prayer_hero_card.dart';
+import 'widgets/quran_resume_card.dart';
 
 class HomeContentWidget extends StatelessWidget {
   const HomeContentWidget({
@@ -25,11 +27,14 @@ class HomeContentWidget extends StatelessWidget {
     required this.prayerState,
     required this.progressState,
     required this.progressCubit,
+    required this.quranState,
     required this.onSearchTap,
     required this.onSettingsTap,
     required this.onPrayerTap,
     required this.onOpenWird,
     required this.onQuickCount,
+    required this.onQuranResumeTap,
+    required this.onQuranIndexTap,
     required this.onJourneyTap,
     required this.onWillTap,
     required this.onAboutTap,
@@ -40,12 +45,15 @@ class HomeContentWidget extends StatelessWidget {
   final PrayerTimesScreenState prayerState;
   final ZikerProgressState progressState;
   final ZikerProgressCubit progressCubit;
+  final QuranProgressState quranState;
   final VoidCallback onSearchTap;
   final VoidCallback onSettingsTap;
   final VoidCallback onPrayerTap;
   final ValueChanged<Ziker> onOpenWird;
   final void Function(Ziker ziker, int hadithIndex, int repeatTarget)
       onQuickCount;
+  final VoidCallback onQuranResumeTap;
+  final VoidCallback onQuranIndexTap;
   final VoidCallback onJourneyTap;
   final VoidCallback onWillTap;
   final VoidCallback onAboutTap;
@@ -102,10 +110,17 @@ class HomeContentWidget extends StatelessWidget {
                 )
               else if (azkarState is LoadingAzkarState)
                 const LoadingView(),
+              const SizedBox(height: AppSpacing.lg),
+              QuranResumeCard(
+                quranState: quranState,
+                onResumeTap: onQuranResumeTap,
+                onIndexTap: onQuranIndexTap,
+              ),
               const SizedBox(height: AppSpacing.xl),
               SectionHeader(title: s.quickAccessSection),
               const SizedBox(height: AppSpacing.sm),
               HomeQuickAccessGrid(
+                onQuranTap: onQuranIndexTap,
                 onJourneyTap: onJourneyTap,
                 onWillTap: onWillTap,
                 onAboutTap: onAboutTap,

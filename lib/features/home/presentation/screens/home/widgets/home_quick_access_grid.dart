@@ -8,11 +8,13 @@ import 'package:sahih_azkar/generated/l10n.dart';
 class HomeQuickAccessGrid extends StatelessWidget {
   const HomeQuickAccessGrid({
     super.key,
+    required this.onQuranTap,
     required this.onJourneyTap,
     required this.onWillTap,
     required this.onAboutTap,
   });
 
+  final VoidCallback onQuranTap;
   final VoidCallback onJourneyTap;
   final VoidCallback onWillTap;
   final VoidCallback onAboutTap;
@@ -21,6 +23,12 @@ class HomeQuickAccessGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = S.of(context);
     final tiles = <Widget>[
+      QuickAccessTile(
+        icon: Icons.auto_stories_rounded,
+        title: s.quranTitle,
+        subtitle: s.quranSubtitle,
+        onTap: onQuranTap,
+      ),
       QuickAccessTile(
         icon: Icons.explore_rounded,
         title: s.journeyTitle,

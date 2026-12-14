@@ -56,19 +56,9 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - assets/images/reload.png
-    - assets/images/ic_menu.svg
-    - assets/images/baseline_error_24_white.svg
-    - assets/images/baseline_settings_24.svg
-    - assets/images/ic_baseline_check_circle_24.svg
     - assets/audio/light_button.mp3
-    - assets/images/facebook.svg
-    - assets/images/ic_launcher.xml
-    - assets/images/ic_launcher.png
-    - assets/images/ic_launcher_small.png
-    - assets/images/shar.svg
-    - assets/images/
     - assets/data/
+    - assets/quran_pages/
 
   fonts:
     - family: Cairo
@@ -77,9 +67,9 @@ flutter:
     - family: amiri
       fonts:
         - asset: fonts/Amiri-Regular.ttf
+    - family: UthmanicHafs
+      fonts:
+        - asset: fonts/UthmanicHafs.ttf
     - family: scheherazade
       fonts:
         - asset: fonts/ScheherazadeNew-Regular.ttf
-    - family: scheherazade-medium
-      fonts:
-        - asset: fonts/ScheherazadeNew-Medium.ttf

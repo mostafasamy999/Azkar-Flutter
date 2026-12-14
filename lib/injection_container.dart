@@ -7,6 +7,8 @@ import 'features/prayer_times/data/repositories/LocationPrayerTimesRepositoryImp
 import 'features/prayer_times/domain/repositories/LocationPrayerTimesRepository.dart';
 import 'features/prayer_times/domain/usecases/GetTodayPrayerTimesUsecase.dart';
 import 'features/prayer_times/presentation/bloc/PrayerTimesScreenCubit.dart';
+import 'features/quran/data/datasources/quran_progress_local_datasource.dart';
+import 'features/quran/presentation/bloc/quran_progress_cubit.dart';
 import 'features/tasbeeh/data/datasources/tasbeeh_local_datasource.dart';
 import 'features/tasbeeh/presentation/bloc/tasbeeh_cubit.dart';
 import 'features/ziker/data/datasources/SettingDataSorce.dart';
@@ -44,6 +46,7 @@ Future<void> init() async {
   );
   sl.registerFactory(() => ZikerProgressCubit(dataSource: sl()));
   sl.registerFactory(() => TasbeehCubit(dataSource: sl()));
+  sl.registerFactory(() => QuranProgressCubit(dataSource: sl()));
   sl.registerFactory(() => SearchCubit());
   sl.registerFactory(() => PrayerTimesScreenCubit(getTodayPrayerTimes: sl()));
 
@@ -79,6 +82,9 @@ Future<void> init() async {
   );
   sl.registerLazySingleton<TasbeehLocalDataSource>(
     () => TasbeehLocalDataSource(prefs: sl()),
+  );
+  sl.registerLazySingleton<QuranProgressLocalDataSource>(
+    () => QuranProgressLocalDataSource(prefs: sl()),
   );
   sl.registerLazySingleton<PrayerTimesByLocationDataSource>(
     () => PrayerTimesByLocationDataSourceImpl(client: sl(), prefs: sl()),

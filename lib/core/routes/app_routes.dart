@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../features/info/presentation/screens/about/about_screen.dart';
 import '../../features/info/presentation/screens/will/will_screen.dart';
+import '../../features/quran/presentation/screens/quran_index/quran_index_screen.dart';
+import '../../features/quran/presentation/screens/quran_reader/quran_reader_screen.dart';
 import '../../features/shell/presentation/screens/home_shell/home_shell_screen.dart';
 import '../../features/shell/presentation/screens/splash/splash_screen.dart';
 import '../../features/ziker/presentation/screens/journey/journey_screen.dart';
@@ -21,6 +23,8 @@ class AppRoutes {
   static const String journey = '/journey';
   static const String will = '/will';
   static const String about = '/about';
+  static const String quranIndex = '/quran';
+  static const String quranReader = '/quran-reader';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     return switch (settings.name) {
@@ -46,8 +50,22 @@ class AppRoutes {
           settings: settings,
           builder: (_) => const AboutScreen(),
         ),
+      quranIndex => MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const QuranIndexScreen(),
+        ),
+      quranReader => _buildQuranReader(settings),
       _ => _unknownRoute(settings),
     };
+  }
+
+  static Route<dynamic> _buildQuranReader(RouteSettings settings) {
+    final args = settings.arguments;
+    final initialPage = args is QuranReaderArgs ? args.initialPage : 1;
+    return MaterialPageRoute<void>(
+      settings: settings,
+      builder: (_) => QuranReaderScreen(initialPage: initialPage),
+    );
   }
 
   static Route<dynamic> _buildZikerDetail(RouteSettings settings) {

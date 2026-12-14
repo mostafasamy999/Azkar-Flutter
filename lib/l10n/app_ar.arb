@@ -153,5 +153,38 @@
   "updateAvailableTitle": "تحديث جديد متاح",
   "updateAvailableBody": "يتوفر إصدار أحدث من تطبيق صحيح الأذكار. يُنصح بالتحديث للحصول على أحدث التحسينات.",
   "updateNow": "تحديث الآن",
-  "updateLater": "لاحقاً"
+  "updateLater": "لاحقاً",
+  "quranTitle": "القرآن الكريم",
+  "quranSubtitle": "المصحف الشريف — ٦٠٤ صفحة",
+  "quranResumeTag": "آخر موضع قراءة",
+  "quranResumeTitle": "متابعة القراءة",
+  "quranStartTitle": "ابدأ قراءة القرآن الكريم",
+  "quranStartSubtitle": "افتح الفهرس أو ابدأ من الصفحة ١",
+  "quranPageLabel": "صفحة {page}",
+  "@quranPageLabel": {
+    "placeholders": {
+      "page": {}
+    }
+  },
+  "quranJuzLabel": "الجزء {juz}",
+  "@quranJuzLabel": {
+    "placeholders": {
+      "juz": {}
+    }
+  },
+  "quranSurahsTab": "السور",
+  "quranJuzTab": "الأجزاء",
+  "quranSearchSurahHint": "ابحث باسم السورة...",
+  "quranAyahsCount": "{count} آية",
+  "@quranAyahsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "quranMakkah": "مكية",
+  "quranMadinah": "مدنية",
+  "quranBookmarkTooltip": "حفظ علامة الصفحة",
+  "quranBookmarkedBadge": "علامة محفوظة",
+  "quranIndexTooltip": "فهرس السور والأجزاء",
+  "quranToggleModeTooltip": "تبديل بين المصحف المصور والنصي"
 }

@@ -746,6 +746,114 @@ abstract class S {
   /// In ar, this message translates to:
   /// **'لاحقاً'**
   String get updateLater;
+
+  /// No description provided for @quranTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرآن الكريم'**
+  String get quranTitle;
+
+  /// No description provided for @quranSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصحف الشريف — ٦٠٤ صفحة'**
+  String get quranSubtitle;
+
+  /// No description provided for @quranResumeTag.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر موضع قراءة'**
+  String get quranResumeTag;
+
+  /// No description provided for @quranResumeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة القراءة'**
+  String get quranResumeTitle;
+
+  /// No description provided for @quranStartTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ قراءة القرآن الكريم'**
+  String get quranStartTitle;
+
+  /// No description provided for @quranStartSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الفهرس أو ابدأ من الصفحة ١'**
+  String get quranStartSubtitle;
+
+  /// No description provided for @quranPageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة {page}'**
+  String quranPageLabel(Object page);
+
+  /// No description provided for @quranJuzLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء {juz}'**
+  String quranJuzLabel(Object juz);
+
+  /// No description provided for @quranSurahsTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'السور'**
+  String get quranSurahsTab;
+
+  /// No description provided for @quranJuzTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجزاء'**
+  String get quranJuzTab;
+
+  /// No description provided for @quranSearchSurahHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم السورة...'**
+  String get quranSearchSurahHint;
+
+  /// No description provided for @quranAyahsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} آية'**
+  String quranAyahsCount(Object count);
+
+  /// No description provided for @quranMakkah.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكية'**
+  String get quranMakkah;
+
+  /// No description provided for @quranMadinah.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدنية'**
+  String get quranMadinah;
+
+  /// No description provided for @quranBookmarkTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ علامة الصفحة'**
+  String get quranBookmarkTooltip;
+
+  /// No description provided for @quranBookmarkedBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'علامة محفوظة'**
+  String get quranBookmarkedBadge;
+
+  /// No description provided for @quranIndexTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهرس السور والأجزاء'**
+  String get quranIndexTooltip;
+
+  /// No description provided for @quranToggleModeTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبديل بين المصحف المصور والنصي'**
+  String get quranToggleModeTooltip;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

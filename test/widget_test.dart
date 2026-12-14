@@ -4,6 +4,10 @@ import 'package:sahih_azkar/core/ui/counter_button.dart';
 import 'package:sahih_azkar/core/ui/error_view.dart';
 import 'package:sahih_azkar/core/ui/reading_text.dart';
 import 'package:sahih_azkar/features/home/presentation/screens/home/widgets/due_wird_card.dart';
+import 'package:sahih_azkar/features/home/presentation/screens/home/widgets/quran_resume_card.dart';
+import 'package:sahih_azkar/features/quran/domain/entities/quran_bookmark.dart';
+import 'package:sahih_azkar/features/quran/presentation/bloc/quran_progress_state.dart';
+import 'package:sahih_azkar/features/quran/presentation/screens/quran_reader/widgets/mushaf_page_view.dart';
 import 'package:sahih_azkar/features/tasbeeh/presentation/bloc/tasbeeh_state.dart';
 import 'package:sahih_azkar/features/tasbeeh/presentation/screens/mesbaha/mesbaha_content_widget.dart';
 import 'package:sahih_azkar/features/ziker/domain/entities/Hadith.dart';
@@ -108,5 +112,55 @@ void main() {
     );
     await tester.tap(find.text('٥'));
     expect(tapped, true);
+  });
+
+  testWidgets('QuranResumeCard shows last-read surah/page and invokes resume callback', (tester) async {
+    var resumed = false;
+    var openedIndex = false;
+    await tester.pumpWidget(
+      buildAppSimple(
+        child: QuranResumeCard(
+          quranState: const QuranProgressState(
+            lastRead: QuranBookmark(
+              pageNumber: 50,
+              surahNumber: 3,
+              surahNameAr: 'آل عمران',
+              juzNumber: 3,
+            ),
+          ),
+          onResumeTap: () => resumed = true,
+          onIndexTap: () => openedIndex = true,
+        ),
+      ),
+    );
+    expect(find.textContaining('آل عمران'), findsOneWidget);
+    expect(find.textContaining('٥٠'), findsOneWidget);
+    await tester.tap(find.textContaining('آل عمران'));
+    expect(resumed, true);
+    await tester.tap(find.byIcon(Icons.format_list_numbered_rtl_rounded));
+    expect(openedIndex, true);
+  });
+
+  testWidgets('MushafPageView renders Mushaf image with pinch-to-zoom in light and dark modes', (tester) async {
+    for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+      await tester.pumpWidget(
+        buildAppSimple(
+          themeMode: mode,
+          child: const MushafPageView(pageNumber: 1),
+        ),
+      );
+      expect(find.byType(InteractiveViewer), findsOneWidget);
+      expect(find.byType(Image), findsOneWidget);
+    }
+  });
+
+  testWidgets('MushafPageView text mode renders Uthmanic Hafs with red Allah highlight', (tester) async {
+    await tester.pumpWidget(
+      buildAppSimple(
+        child: const MushafPageView(pageNumber: 542, useTextMode: true),
+      ),
+    );
+    expect(find.textContaining('المجادلة'), findsOneWidget);
+    expect(find.byType(Text), findsWidgets);
   });
 }

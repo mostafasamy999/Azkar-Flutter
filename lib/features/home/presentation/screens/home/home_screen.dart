@@ -7,6 +7,8 @@ import 'package:sahih_azkar/core/routes/app_routes.dart';
 import 'package:sahih_azkar/core/routes/route_args.dart';
 import 'package:sahih_azkar/core/utils/counter_feedback_helper.dart';
 import 'package:sahih_azkar/features/prayer_times/presentation/bloc/PrayerTimesScreenCubit.dart';
+import 'package:sahih_azkar/features/quran/presentation/bloc/quran_progress_cubit.dart';
+import 'package:sahih_azkar/features/quran/presentation/bloc/quran_progress_state.dart';
 import 'package:sahih_azkar/features/settings/presentation/widgets/settings_sheet/settings_sheet.dart';
 import 'package:sahih_azkar/features/ziker/domain/entities/Setting.dart';
 import 'package:sahih_azkar/features/ziker/domain/entities/Ziker.dart';
@@ -73,29 +75,46 @@ class _HomeScreenState extends State<HomeScreen> {
           builder: (context, prayerState) {
             return BlocBuilder<ZikerProgressCubit, ZikerProgressState>(
               builder: (context, progressState) {
-                return HomeContentWidget(
-                  now: _now,
-                  azkarState: azkarState,
-                  prayerState: prayerState,
-                  progressState: progressState,
-                  progressCubit: context.read<ZikerProgressCubit>(),
-                  onSearchTap: () =>
-                      Navigator.pushNamed(context, AppRoutes.search),
-                  onSettingsTap: () => SettingsSheet.show(context),
-                  onPrayerTap: widget.onSwitchToPrayerTab,
-                  onOpenWird: (ziker) {
-                    Navigator.pushNamed(
-                      context,
-                      AppRoutes.zikerDetail,
-                      arguments: ZikerDetailArgs(ziker: ziker, categoryType: 1),
+                return BlocBuilder<QuranProgressCubit, QuranProgressState>(
+                  builder: (context, quranState) {
+                    return HomeContentWidget(
+                      now: _now,
+                      azkarState: azkarState,
+                      prayerState: prayerState,
+                      progressState: progressState,
+                      progressCubit: context.read<ZikerProgressCubit>(),
+                      quranState: quranState,
+                      onSearchTap: () =>
+                          Navigator.pushNamed(context, AppRoutes.search),
+                      onSettingsTap: () => SettingsSheet.show(context),
+                      onPrayerTap: widget.onSwitchToPrayerTab,
+                      onOpenWird: (ziker) {
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.zikerDetail,
+                          arguments:
+                              ZikerDetailArgs(ziker: ziker, categoryType: 1),
+                        );
+                      },
+                      onQuickCount: _handleQuickCount,
+                      onQuranResumeTap: () {
+                        final page = quranState.lastRead?.pageNumber ?? 1;
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.quranReader,
+                          arguments: QuranReaderArgs(initialPage: page),
+                        );
+                      },
+                      onQuranIndexTap: () =>
+                          Navigator.pushNamed(context, AppRoutes.quranIndex),
+                      onJourneyTap: () =>
+                          Navigator.pushNamed(context, AppRoutes.journey),
+                      onWillTap: () =>
+                          Navigator.pushNamed(context, AppRoutes.will),
+                      onAboutTap: () =>
+                          Navigator.pushNamed(context, AppRoutes.about),
                     );
                   },
-                  onQuickCount: _handleQuickCount,
-                  onJourneyTap: () =>
-                      Navigator.pushNamed(context, AppRoutes.journey),
-                  onWillTap: () => Navigator.pushNamed(context, AppRoutes.will),
-                  onAboutTap: () =>
-                      Navigator.pushNamed(context, AppRoutes.about),
                 );
               },
             );
