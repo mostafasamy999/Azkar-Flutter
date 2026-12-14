@@ -41,9 +41,8 @@ class MushafPageView extends StatelessWidget {
 
     final image = Image.asset(
       assetPathForPage(pageNumber),
-      fit: BoxFit.fill,
+      fit: BoxFit.fitWidth,
       width: double.infinity,
-      height: double.infinity,
       filterQuality: FilterQuality.high,
       gaplessPlayback: true,
       color: isDark ? null : _lightPaperColor,
@@ -66,10 +65,10 @@ class MushafPageView extends StatelessWidget {
                 maxScale: 3.0,
                 child: Padding(
                   padding: const EdgeInsetsDirectional.symmetric(
-                    horizontal: 6,
+                    horizontal: 4,
                     vertical: 4,
                   ),
-                  child: SizedBox.expand(
+                  child: Center(
                     child: isDark
                         ? ColorFiltered(
                             colorFilter: _darkInvertFilter,
