@@ -14,8 +14,8 @@ class MushafPageView extends StatelessWidget {
   final int pageNumber;
   final VoidCallback? onTapPage;
 
-  /// Warm classic Mushaf paper (#FBF5E4) matching physical Madani Mushaf pages.
-  static const Color _lightPaperColor = Color(0xFFFBF5E4);
+  /// Warm classic Mushaf parchment (#F5ECD7) matching printed Madani Mushaf paper.
+  static const Color _lightPaperColor = Color(0xFFF5ECD7);
 
   /// Color inversion matrix for rendering dark-ink Mushaf pages in dark mode.
   static const ColorFilter _darkInvertFilter = ColorFilter.matrix(<double>[
@@ -80,13 +80,13 @@ class MushafPageView extends StatelessWidget {
                 ),
               ),
             ),
-            // Subtle open-book spine shadow on the inner binding edge.
+            // Softer open-book spine shadow on the inner binding edge.
             Positioned(
               top: 0,
               bottom: 0,
               left: spineOnLeft ? 0 : null,
               right: spineOnLeft ? null : 0,
-              width: 22,
+              width: 36,
               child: IgnorePointer(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
@@ -97,8 +97,10 @@ class MushafPageView extends StatelessWidget {
                       end: spineOnLeft
                           ? Alignment.centerRight
                           : Alignment.centerLeft,
+                      stops: const [0.0, 0.35, 1.0],
                       colors: [
-                        Colors.black.withValues(alpha: isDark ? 0.35 : 0.16),
+                        Colors.black.withValues(alpha: isDark ? 0.38 : 0.18),
+                        Colors.black.withValues(alpha: isDark ? 0.14 : 0.06),
                         Colors.transparent,
                       ],
                     ),
