@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   equatable: ^2.0.7
   shared_preferences: ^2.3.5
   dartz: ^0.10.1
@@ -51,6 +53,7 @@ flutter_icons:
   image_path: "assets/images/icon.png"
 
 flutter:
+  generate: true
   uses-material-design: true
   assets:
     - assets/images/reload.png
@@ -68,12 +71,9 @@ flutter:
     - assets/data/
 
   fonts:
-    - family: typesetting
+    - family: Cairo
       fonts:
-        - asset: fonts/typesetting.ttf
-    - family: alfont
-      fonts:
-        - asset: fonts/alfont_com_alfont_com_4_30.ttf
+        - asset: fonts/Cairo-Variable.ttf
     - family: amiri
       fonts:
         - asset: fonts/Amiri-Regular.ttf

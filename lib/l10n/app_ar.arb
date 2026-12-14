@@ -1,0 +1,157 @@
+{
+  "@@locale": "ar",
+  "appTitle": "صحيح الأذكار",
+  "appSubtitle": "محتوى فضيلة الشيخ د. وليد بن أمين الرفاعي",
+  "navToday": "اليوم",
+  "navLibrary": "المكتبة",
+  "navMesbaha": "المسبحة",
+  "navPrayer": "المواقيت",
+  "navCalendar": "التقويم",
+  "searchTooltip": "البحث الشامل",
+  "settingsTooltip": "التنبيهات والتفضيلات",
+  "nextPrayerLabel": "الصلاة القادمة",
+  "remainingLabel": "متبقي",
+  "adhanAt": "الأذان {time}",
+  "@adhanAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "prayerLocationFallback": "مواقيت الصلاة",
+  "prayerLoading": "جاري تحديث مواقيت الصلاة...",
+  "prayerTapToLoad": "اضغط لعرض مواقيت الصلاة وتحديد موقعك",
+  "dueWirdTag": "ورد الوقت الآن",
+  "openAll": "فتح الكل",
+  "tapToCountQuick": "انقر للعد السريع ({repeatLabel})",
+  "@tapToCountQuick": {
+    "placeholders": {
+      "repeatLabel": {}
+    }
+  },
+  "wirdCompleted": "أتممت هذا الذكر بحمد الله",
+  "quickAccessSection": "وصول سريع",
+  "journeyTitle": "الحج والعمرة",
+  "journeySubtitle": "رحلة المناسك والسفر",
+  "booksTitle": "الكتب والدروس",
+  "booksSubtitle": "مجلدات وصوتيات الشيخ",
+  "willTitle": "وصيتي",
+  "willSubtitle": "الوصية الشرعية",
+  "aboutTitle": "عن التطبيق",
+  "aboutSubtitle": "د. وليد الرفاعي",
+  "catDailyAzkar": "الأذكار اليومية",
+  "catSalawat": "القراءة في الصلوات",
+  "catHajj": "دليل الحج",
+  "catOmra": "دليل العمرة",
+  "itemsCount": "{count} ذكر",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "importantRite": "منسك رئيسي",
+  "readerModeLabel": "وضع القراءة",
+  "readQuranAyahs": "قراءة الآيات في القرآن",
+  "footnoteTitle": "التخريج والحاشية ({number})",
+  "@footnoteTitle": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "isnadTitle": "التخريج والسند",
+  "shareTooltip": "مشاركة",
+  "copyTooltip": "نسخ",
+  "copiedMessage": "تم النسخ إلى الحافظة",
+  "resetCounterTooltip": "إعادة العد",
+  "counterDone": "تم بحمد الله",
+  "tapToCount": "اضغط للعد",
+  "searchHint": "ابحث في الأذكار والأدعية بدون تشكيل...",
+  "searchScopeAll": "الكل",
+  "searchInitialTitle": "ابحث في صحيح الأذكار",
+  "searchInitialSubtitle": "بحث ذكي بدون تشكيل — جرّب: اية الكرسي، استغفار، التروية",
+  "searchTooShort": "اكتب حرفين على الأقل للبحث",
+  "searchNoResults": "لا توجد نتائج لـ «{query}»",
+  "@searchNoResults": {
+    "placeholders": {
+      "query": {}
+    }
+  },
+  "searchFieldZikerTitle": "عنوان الباب",
+  "searchFieldHadithTitle": "عنوان الذكر",
+  "searchFieldHadithContent": "متن الذكر",
+  "clearSearchTooltip": "مسح البحث",
+  "mesbahaTitle": "المسبحة الإلكترونية",
+  "mesbahaPhraseSubhanAllah": "سبحان الله",
+  "mesbahaPhraseAlhamdulillah": "الحمد لله",
+  "mesbahaPhraseAllahuAkbar": "الله أكبر",
+  "mesbahaPhraseLaIlahaIllaAllah": "لا إله إلا الله وحده لا شريك له",
+  "mesbahaTargetOpen": "مفتوح",
+  "mesbahaRoundLabel": "الجولة {round}",
+  "@mesbahaRoundLabel": {
+    "placeholders": {
+      "round": {}
+    }
+  },
+  "mesbahaTotalToday": "الإجمالي اليوم: {total}",
+  "@mesbahaTotalToday": {
+    "placeholders": {
+      "total": {}
+    }
+  },
+  "mesbahaBlindMode": "المسبحة العمياء",
+  "mesbahaBlindModeHint": "المس أي مكان في الشاشة للعد — اسحب أو اضغط إغلاق للعودة",
+  "mesbahaExitBlindMode": "خروج",
+  "mesbahaResetConfirm": "إعادة تصفير العداد",
+  "prayerScreenTitle": "مواقيت الصلاة",
+  "prayerRefreshTooltip": "تحديث المواقيت",
+  "prayerOfflineCacheNote": "معروضة من الذاكرة المحلية (وضع أوفلاين)",
+  "prayerMethodLabel": "طريقة الحساب: {method}",
+  "@prayerMethodLabel": {
+    "placeholders": {
+      "method": {}
+    }
+  },
+  "retryAction": "إعادة المحاولة",
+  "settingsTitle": "التفضيلات والتنبيهات",
+  "settingsReadingScale": "حجم خط القراءة",
+  "settingsScaleSmall": "صغير",
+  "settingsScaleMedium": "متوسط",
+  "settingsScaleLarge": "كبير",
+  "settingsPreviewText": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+  "settingsThemeTitle": "المظهر",
+  "settingsThemeSystem": "النظام",
+  "settingsThemeLight": "فاتح",
+  "settingsThemeDark": "ليلي",
+  "settingsCounterSection": "العدّاد والتفاعل",
+  "settingsSound": "صوت التكرار",
+  "settingsVibration": "الاهتزاز",
+  "settingsAutoAdvance": "الانتقال التلقائي للذكر التالي",
+  "settingsRemindersSection": "تنبيهات الأذكار اليومية",
+  "settingsReminderWakeUp": "أذكار الاستيقاظ",
+  "settingsReminderMorning": "أذكار الصباح",
+  "settingsReminderEvening": "أذكار المساء",
+  "settingsReminderSleep": "أذكار النوم",
+  "willHeader": "هذه وصيتي",
+  "aboutHeader": "عن التطبيق والمؤلف",
+  "aboutAuthorName": "فضيلة الشيخ الدكتور / أبو وسام وليد الرفاعي",
+  "aboutIntro": "الحمد لله رب العالمين والصلاة والسلام على رسول الله صلى الله عليه وسلم وبعد:\nفهذا تطبيق صحيح الأذكار وهو مأخوذ من مؤلفات:",
+  "aboutOutro": "كما نرحب بالاقتراحات والملاحظات عبر صفحة الشيخ.\nندعو الله عز وجل أن يتقبل منا هذا العمل وينفعنا وإياكم به. رجاءً لا تنسونا من صالح دعائكم وساهموا معنا في نشر تطبيق صحيح الأذكار والأدعية النبوية.",
+  "aboutFacebookButton": "صفحة الشيخ على فيسبوك",
+  "quranSheetTitle": "الآيات القرآنية",
+  "surahPrefix": "سورة {name}",
+  "@surahPrefix": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "journeyHajjTab": "مناسك الحج",
+  "journeyOmraTab": "مناسك العمرة",
+  "backTooltip": "رجوع",
+  "closeTooltip": "إغلاق",
+  "errorGeneric": "حدث خطأ غير متوقع، حاول مرة أخرى",
+  "emptyGeneric": "لا توجد عناصر للعرض حالياً",
+  "routeNotFound": "الصفحة غير موجودة",
+  "updateAvailableTitle": "تحديث جديد متاح",
+  "updateAvailableBody": "يتوفر إصدار أحدث من تطبيق صحيح الأذكار. يُنصح بالتحديث للحصول على أحدث التحسينات.",
+  "updateNow": "تحديث الآن",
+  "updateLater": "لاحقاً"
+}

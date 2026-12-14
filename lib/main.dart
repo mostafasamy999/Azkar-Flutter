@@ -1,34 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'core/app_theme.dart';
+import 'core/routes/app_routes.dart';
+import 'core/theme/app_theme.dart';
 import 'core/utils/notification_helper.dart';
+import 'features/prayer_times/presentation/bloc/PrayerTimesScreenCubit.dart';
+import 'features/tasbeeh/presentation/bloc/tasbeeh_cubit.dart';
 import 'features/ziker/presentation/bloc/azkar/azkar/AzkarBloc.dart';
 import 'features/ziker/presentation/bloc/azkar/setting/SettingBloc.dart';
-import 'features/ziker/presentation/pages/SplashScreen.dart';
+import 'features/ziker/presentation/bloc/progress/ziker_progress_cubit.dart';
+import 'generated/l10n.dart';
 import 'injection_container.dart' as di;
-/*
-TODO mossamy VIP
-fvm use 3.38.0
- */
-void main() async {
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   NotificationHelper.init();
-
   await di.init();
-  runApp(
-    MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: const Directionality(
-        textDirection: TextDirection.rtl,
-        child: MyApp(),
-      ),
-    ),
-  );
+  runApp(const SahihAzkarApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class SahihAzkarApp extends StatelessWidget {
+  const SahihAzkarApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -40,18 +32,35 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (_) => di.sl<SettingBloc>()..add(GetOldSettingEvent()),
         ),
+        BlocProvider(
+          create: (_) => di.sl<ZikerProgressCubit>()..load(),
+        ),
+        BlocProvider(
+          create: (_) => di.sl<TasbeehCubit>()..load(),
+        ),
+        BlocProvider(
+          create: (_) => di.sl<PrayerTimesScreenCubit>()..load(),
+        ),
       ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: appTheme,
-        title: 'صحيح الأذكار',
-        builder: (context, child) {
-          return SafeArea(
-            top: false,
-            child: child ?? const SizedBox.shrink(),
+      child: BlocBuilder<SettingBloc, SettingState>(
+        builder: (context, settingState) {
+          final themeMode = settingState is LoadedSettingState
+              ? settingState.setting.themeMode
+              : ThemeMode.system;
+
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            locale: const Locale('ar'),
+            supportedLocales: S.supportedLocales,
+            localizationsDelegates: S.localizationsDelegates,
+            onGenerateTitle: (context) => S.of(context).appTitle,
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: themeMode,
+            initialRoute: AppRoutes.splash,
+            onGenerateRoute: AppRoutes.onGenerateRoute,
           );
         },
-        home: SplashScreen(),
       ),
     );
   }

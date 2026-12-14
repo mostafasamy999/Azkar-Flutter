@@ -1,90 +1,96 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/FontSize.dart';
+import '../../../../core/theme/reading_scale.dart';
 import '../../domain/entities/Setting.dart';
 
 class SettingResponse extends Setting {
-  SettingResponse(
-      {required FontSize fontSize,
-      required bool noisy,
-      required bool vibrate,
-      required bool transfer,
-      required TimeOfDay walkUp,
-      required bool isWalkUp,
-      required TimeOfDay sleep,
-      required bool isSleep,
-      required TimeOfDay morning,
-      required bool isMorning,
-      required TimeOfDay evening,
-      required bool isEvening,
-      required TimeOfDay fager,
-      required bool isFager,
-      required TimeOfDay duher,
-      required bool isDuher,
-      required TimeOfDay aser,
-      required bool isAser,
-      required TimeOfDay magrep,
-      required bool isMagrep,
-      required TimeOfDay isha,
-      required bool isIsha
-      })
-      : super(
-            fontSize: fontSize,
-            noisy: noisy,
-            vibrate: vibrate,
-            transfer: transfer,
-            walkUp: walkUp,
-            isWalkUp: isWalkUp,
-            sleep: sleep,
-            isSleep: isSleep,
-            morning: morning,
-            isMorning: isMorning,
-            evening: evening,
-            isEvening: isEvening,
-            fager: fager,
-            isFager: isFager,
-            duher: duher,
-            isDuher: isDuher,
-            aser: aser,
-            isAser: isAser,
-            magrep: magrep,
-            isMagrep: isMagrep,
-            isha: isha,
-            isIsha: isIsha
-  );
+  const SettingResponse({
+    required super.readingScale,
+    required super.themeMode,
+    required super.noisy,
+    required super.vibrate,
+    required super.transfer,
+    required super.walkUp,
+    required super.isWalkUp,
+    required super.sleep,
+    required super.isSleep,
+    required super.morning,
+    required super.isMorning,
+    required super.evening,
+    required super.isEvening,
+    required super.fager,
+    required super.isFager,
+    required super.duher,
+    required super.isDuher,
+    required super.aser,
+    required super.isAser,
+    required super.magrep,
+    required super.isMagrep,
+    required super.isha,
+    required super.isIsha,
+  });
 
-  @override
-  factory SettingResponse.fromJson(Map<String, dynamic> json) {
+  factory SettingResponse.fromEntity(Setting s) {
     return SettingResponse(
-      fontSize: _retrieveFont(json['fontSize']),
-      noisy: json['noisy'],
-      vibrate: json['vibrate'],
-      transfer: json['transfer'],
-      walkUp: _retrieveTimeOfDay(json['walkUp']),
-      isWalkUp: json['isWalkUp'],
-      sleep: _retrieveTimeOfDay(json['sleep']),
-      isSleep: json['isSleep'],
-      morning: _retrieveTimeOfDay(json['morning']),
-      isMorning: json['isMorning'],
-      evening: _retrieveTimeOfDay(json['evening']),
-      isEvening: json['isEvening'],
-      fager: _retrieveTimeOfDay(json['fager']),
-      isFager: json['isFager'],
-      duher: _retrieveTimeOfDay(json['duher']),
-      isDuher: json['isDuher'],
-      aser: _retrieveTimeOfDay(json['aser']),
-      isAser: json['isAser'],
-      magrep: _retrieveTimeOfDay(json['magrep']),
-      isMagrep: json['isMagrep'],
-      isha: _retrieveTimeOfDay(json['isha']),
-      isIsha: json['isIsha'],
+      readingScale: s.readingScale,
+      themeMode: s.themeMode,
+      noisy: s.noisy,
+      vibrate: s.vibrate,
+      transfer: s.transfer,
+      walkUp: s.walkUp,
+      isWalkUp: s.isWalkUp,
+      sleep: s.sleep,
+      isSleep: s.isSleep,
+      morning: s.morning,
+      isMorning: s.isMorning,
+      evening: s.evening,
+      isEvening: s.isEvening,
+      fager: s.fager,
+      isFager: s.isFager,
+      duher: s.duher,
+      isDuher: s.isDuher,
+      aser: s.aser,
+      isAser: s.isAser,
+      magrep: s.magrep,
+      isMagrep: s.isMagrep,
+      isha: s.isha,
+      isIsha: s.isIsha,
     );
   }
 
-  @override
+  factory SettingResponse.fromJson(Map<String, dynamic> json) {
+    final defaults = Setting.defaults();
+    return SettingResponse(
+      readingScale: ReadingScale.fromLegacyInt(json['fontSize'] as int?),
+      themeMode: _retrieveThemeMode(json['themeMode'] as String?),
+      noisy: (json['noisy'] as bool?) ?? defaults.noisy,
+      vibrate: (json['vibrate'] as bool?) ?? defaults.vibrate,
+      transfer: (json['transfer'] as bool?) ?? defaults.transfer,
+      walkUp: _retrieveTimeOfDay(json['walkUp'], defaults.walkUp),
+      isWalkUp: (json['isWalkUp'] as bool?) ?? defaults.isWalkUp,
+      sleep: _retrieveTimeOfDay(json['sleep'], defaults.sleep),
+      isSleep: (json['isSleep'] as bool?) ?? defaults.isSleep,
+      morning: _retrieveTimeOfDay(json['morning'], defaults.morning),
+      isMorning: (json['isMorning'] as bool?) ?? defaults.isMorning,
+      evening: _retrieveTimeOfDay(json['evening'], defaults.evening),
+      isEvening: (json['isEvening'] as bool?) ?? defaults.isEvening,
+      fager: _retrieveTimeOfDay(json['fager'], defaults.fager),
+      isFager: (json['isFager'] as bool?) ?? defaults.isFager,
+      duher: _retrieveTimeOfDay(json['duher'], defaults.duher),
+      isDuher: (json['isDuher'] as bool?) ?? defaults.isDuher,
+      aser: _retrieveTimeOfDay(json['aser'], defaults.aser),
+      isAser: (json['isAser'] as bool?) ?? defaults.isAser,
+      magrep: _retrieveTimeOfDay(json['magrep'], defaults.magrep),
+      isMagrep: (json['isMagrep'] as bool?) ?? defaults.isMagrep,
+      isha: _retrieveTimeOfDay(json['isha'], defaults.isha),
+      isIsha: (json['isIsha'] as bool?) ?? defaults.isIsha,
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
-      'fontSize': _storeFont(fontSize),
+      'fontSize': readingScale.toLegacyInt(),
+      'themeMode': themeMode.name,
       'noisy': noisy,
       'vibrate': vibrate,
       'transfer': transfer,
@@ -109,36 +115,26 @@ class SettingResponse extends Setting {
     };
   }
 
-
-  int _storeFont(FontSize fontSize) {
-    switch (fontSize) {
-      case FontSize.Small:
-        return 1;
-      case FontSize.Median:
-        return 2;
-      case FontSize.Large:
-        return 3;
-    }
-  }
-
-  static FontSize _retrieveFont(int i) {
-    switch (i) {
-      case 1:
-        return FontSize.Small;
-      case 2:
-        return FontSize.Median;
-    }
-    return FontSize.Large;
-  }
-
-  Map<String, int> _storeTimeOfDay(TimeOfDay time) {
-    return {
-      'hour': time.hour,
-      'minute': time.minute,
+  static ThemeMode _retrieveThemeMode(String? name) {
+    return switch (name) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
     };
   }
 
-  static TimeOfDay _retrieveTimeOfDay(Map<String, dynamic> json) {
-    return TimeOfDay(hour: json['hour'], minute: json['minute']);
+  Map<String, int> _storeTimeOfDay(TimeOfDay time) {
+    return {'hour': time.hour, 'minute': time.minute};
+  }
+
+  static TimeOfDay _retrieveTimeOfDay(dynamic raw, TimeOfDay fallback) {
+    if (raw is Map<String, dynamic>) {
+      final hour = raw['hour'];
+      final minute = raw['minute'];
+      if (hour is int && minute is int) {
+        return TimeOfDay(hour: hour, minute: minute);
+      }
+    }
+    return fallback;
   }
 }

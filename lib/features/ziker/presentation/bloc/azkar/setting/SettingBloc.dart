@@ -1,16 +1,13 @@
-import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../core/error/failures.dart';
 import '../../../../../../core/strings/failures.dart';
-import '../../../../../../core/strings/messages.dart';
 import '../../../../domain/entities/Setting.dart';
 import '../../../../domain/usecases/GetOldSettingUsecase.dart';
 import '../../../../domain/usecases/SetNewSettingUsecase.dart';
 
 part 'SettingEvent.dart';
-
 part 'SettingState.dart';
 
 class SettingBloc extends Bloc<SettingEvent, SettingState> {
@@ -21,51 +18,49 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
     required this.getSettingUsecase,
     required this.updateSettingUsecase,
   }) : super(SettingInitial()) {
-    on<SettingEvent>((event, emit) async {
-      if (event is GetOldSettingEvent) {
-        emit(LoadingSettingState());
-        final failureOrPosts = await getSettingUsecase();
-        emit(_mapFailureOrSettingToState(failureOrPosts));
-      } else if (event is UpdateSettingEvent) {
-        emit(LoadingSettingState());
-        final failureOrDoneMessage = await updateSettingUsecase(event.setting);
-        emit(
-          _eitherDoneMessageOrErrorState(
-              failureOrDoneMessage, UPDATE_SUCCESS_MESSAGE),
-        );
-      }
-    });
+    on<GetOldSettingEvent>(_onLoadSetting);
+    on<UpdateSettingEvent>(_onUpdateSetting);
   }
 
-  SettingState _eitherDoneMessageOrErrorState(
-      Either<Failure, Unit> either, String message) {
-    return either.fold(
-          (failure) => ErrorSettingState(
-        message: _mapFailureToMessage(failure),
-      ),
-          (_) => MessageUpdateSettingState(message: message),
+  /// Called at app startup to load persisted user preferences (or defaults).
+  Future<void> _onLoadSetting(
+    GetOldSettingEvent event,
+    Emitter<SettingState> emit,
+  ) async {
+    emit(LoadingSettingState());
+    final result = await getSettingUsecase();
+    result.fold(
+      (failure) {
+        if (failure is EmptyCacheFailure) {
+          emit(LoadedSettingState(setting: Setting.defaults()));
+        } else {
+          emit(ErrorSettingState(message: _mapFailureToMessage(failure)));
+        }
+      },
+      (setting) => emit(LoadedSettingState(setting: setting)),
     );
   }
 
-  SettingState _mapFailureOrSettingToState(Either<Failure, Setting> either) {
-    return either.fold(
-          (failure) => ErrorSettingState(message: _mapFailureToMessage(failure)),
-          (result) => LoadedSettingState(
-        setting: result,
-      ),
+  /// Called whenever the user changes a preference in the Settings sheet.
+  Future<void> _onUpdateSetting(
+    UpdateSettingEvent event,
+    Emitter<SettingState> emit,
+  ) async {
+    emit(LoadedSettingState(setting: event.setting));
+    final result = await updateSettingUsecase(event.setting);
+    result.fold(
+      (failure) =>
+          emit(ErrorSettingState(message: _mapFailureToMessage(failure))),
+      (_) {},
     );
   }
 
   String _mapFailureToMessage(Failure failure) {
-    switch (failure.runtimeType) {
-      case ServerFailure:
-        return SERVER_FAILURE_MESSAGE;
-      case EmptyCacheFailure:
-        return EMPTY_CACHE_FAILURE_MESSAGE;
-      case OfflineFailure:
-        return OFFLINE_FAILURE_MESSAGE;
-      default:
-        return "Unexpected Error , Please try again later .";
-    }
+    return switch (failure) {
+      ServerFailure() => SERVER_FAILURE_MESSAGE,
+      EmptyCacheFailure() => EMPTY_CACHE_FAILURE_MESSAGE,
+      OfflineFailure() => OFFLINE_FAILURE_MESSAGE,
+      _ => 'Unexpected Error , Please try again later .',
+    };
   }
 }
