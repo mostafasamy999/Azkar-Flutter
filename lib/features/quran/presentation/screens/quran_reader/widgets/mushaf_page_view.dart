@@ -41,7 +41,7 @@ class MushafPageView extends StatelessWidget {
 
     final image = Image.asset(
       assetPathForPage(pageNumber),
-      fit: BoxFit.contain,
+      fit: BoxFit.fill,
       width: double.infinity,
       height: double.infinity,
       filterQuality: FilterQuality.high,
